@@ -53,10 +53,7 @@ public class ConnectionManager {
             opts.reconnectionAttempts = Integer.MAX_VALUE;
             opts.reconnectionDelay = 5000;
             opts.timeout = 20000;
-            // هماهنگ با تنظیمات سرور
-            opts.pingInterval = 10000;
-            opts.pingTimeout = 30000;
-            
+
             socket = IO.socket(URI.create(SERVER_URL), opts);
             
             socket.on(Socket.EVENT_CONNECT, new Emitter.Listener() {
