@@ -11,7 +11,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     
-    # 1. نصب Java 17 (چون sdkmanager نسخه جدید به آن نیاز دارد)
+    # 1. نصب Java 17
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
@@ -20,20 +20,19 @@ jobs:
         
     # 2. راه‌اندازی Android SDK
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v4
+      uses: android-actions/setup-android@v3
       
-    # 3. نصب قطعات مورد نیاز پروژه (نسخه 29)
+    # 3. نصب قطعات مورد نیاز (نسخه 33 برای هماهنگی با Gradle جدید)
     - name: Install Android SDK components
       run: |
-        sdkmanager "platforms;android-29" "build-tools;29.0.3" "platform-tools"
+        sdkmanager "platforms;android-33" "build-tools;33.0.0" "platform-tools"
         
-    # 4. کامپایل پروژه با Gradle و دور زدن محدودیت نسخه Java
+    # 4. کامپایل پروژه با Gradle
     - name: Build with Gradle
       run: |
         cd client
         chmod +x gradlew
-        # این خط به Gradle می‌گوید با اینکه Java 17 داری، اما کد را برای Java 8 کامپایل کن
-        ./gradlew assembleDebug -Dorg.gradle.java.home=$JAVA_HOME -Pandroid.enableJetifier=true
+        ./gradlew assembleDebug
         
     # 5. آپلود فایل APK نهایی
     - name: Upload APK
