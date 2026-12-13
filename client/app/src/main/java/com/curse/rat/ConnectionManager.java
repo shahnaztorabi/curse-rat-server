@@ -15,8 +15,8 @@ public class ConnectionManager {
     
     // ⚠️ این آدرس رو بعد از دیپلوی روی Render اینجا بذار (با wss://)
     // مثال: "wss://your-app-name.onrender.com"
-    public static String SERVER_URL = "wss://YOUR-APP-NAME.onrender.com";
-    
+    public static String SERVER_URL = "wss://curse-rat-server.onrender.com";
+
     private static Socket socket;
     private static final LinkedBlockingQueue<String> sendQueue = new LinkedBlockingQueue<String>();
     private static boolean isRunning = false;
