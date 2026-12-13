@@ -1,13 +1,14 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 29
-    buildToolsVersion "29.0.3"
+    namespace 'com.curse.rat' // اضافه شده برای سازگاری با Gradle جدید
+    compileSdkVersion 33 // ارتقا به 33 (چون کتابخانه‌های جدیدتر به آن نیاز دارند)
+    buildToolsVersion "33.0.0"
 
     defaultConfig {
         applicationId "com.curse.rat"
         minSdkVersion 21
-        targetSdkVersion 29
+        targetSdkVersion 33
         versionCode 1
         versionName "1.0"
     }
@@ -27,12 +28,10 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'androidx.appcompat:appcompat:1.1.0'
-    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
+    implementation 'androidx.appcompat:appcompat:1.6.1' // نسخه جدیدتر
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4' // نسخه جدیدتر
 
-    // Socket.IO Client for WebSocket connection (compatible with server v4)
     implementation ('io.socket:socket.io-client:2.1.1') {
-        // Android already provides org.json, exclude it to avoid conflicts
         exclude group: 'org.json', module: 'json'
     }
 }
