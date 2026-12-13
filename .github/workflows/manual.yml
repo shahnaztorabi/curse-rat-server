@@ -11,15 +11,25 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     
-    - name: Set up JDK 17
+    # استفاده از Java 11 به جای 17 برای سازگاری با Gradle قدیمی پروژه
+    - name: Set up JDK 11
       uses: actions/setup-java@v4
       with:
-        java-version: '17'
+        java-version: '11'
         distribution: 'temurin'
         
+    # استفاده از v4 و مشخص کردن صریح پکیج‌ها برای جلوگیری از خطای بسته tools
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
+      uses: android-actions/setup-android@v4
+      with:
+        packages: 'platform-tools'
       
+    # نصب پلتفرم و بیلد تولز مورد نیاز پروژه (نسخه 29)
+    - name: Install Android SDK components
+      run: |
+        yes | sdkmanager --licenses >/dev/null || true
+        sdkmanager "platforms;android-29" "build-tools;29.0.3"
+        
     - name: Build with Gradle
       run: |
         cd client
