@@ -1,6 +1,8 @@
 pluginManagement {
     repositories {
         google()
+        // استفاده از سرور آینه گوگل به جای mavenCentral
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         mavenCentral()
         gradlePluginPortal()
     }
@@ -9,8 +11,9 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        // استفاده از سرور آینه گوگل به جای mavenCentral
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         mavenCentral()
-        maven { url 'https://jitpack.io' }
     }
 }
 rootProject.name = "Curse_RAT"
