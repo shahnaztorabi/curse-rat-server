@@ -1,20 +1,10 @@
 buildscript {
-    repositories {
-        google()
-        // استفاده از سرور آینه گوگل
-        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
-        mavenCentral()
-    }
     dependencies {
         classpath 'com.android.tools.build:gradle:7.4.2'
     }
 }
 
+// در Gradle 7 به بعد، مخازن باید در settings.gradle تعریف شوند، نه اینجا.
 allprojects {
-    repositories {
-        google()
-        // استفاده از سرور آینه گوگل
-        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
-        mavenCentral()
-    }
+    // این بخش را خالی می‌گذاریم تا با تنظیمات settings.gradle تداخلی نداشته باشد
 }
